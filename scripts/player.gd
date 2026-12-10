@@ -126,7 +126,7 @@ func _spawn_impact_spark(at_position: Vector3) -> void:
     tween.tween_property(spark, "scale", Vector3(2.4, 2.4, 2.4), 0.12)
     tween.tween_callback(spark.queue_free)
 
-func _input(event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventScreenTouch:
         _touch_look_active = event.pressed and event.position.x > get_viewport().size.x * 0.42
     elif event is InputEventScreenDrag and _touch_look_active:
