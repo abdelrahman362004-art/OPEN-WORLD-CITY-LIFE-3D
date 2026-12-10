@@ -21,7 +21,8 @@ func _ready() -> void:
     hud.add_child(_gps_label)
     _build_traffic_lights()
     _build_pedestrians()
-    _build_weather_marker()\n    _build_arcade_targets()
+    _build_weather_marker()
+    _build_arcade_targets()
 
 func _process(delta: float) -> void:
     _elapsed = fmod(_elapsed + delta, cycle_seconds)
