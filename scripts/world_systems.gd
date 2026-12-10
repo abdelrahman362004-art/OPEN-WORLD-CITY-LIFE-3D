@@ -1,0 +1,188 @@
+extends Node3D
+# First playable framework for the Egyptian city-life systems.
+# Interactions are fictional, menu-driven game mechanics.
+
+var cash := 2500
+var coins := 50
+var wanted_level := 0
+var player_job := "بدون وظيفة"
+var player_role := "مواطن"
+var has_id := true
+var has_license := false
+var has_passport := false
+var in_jail := false
+var owned_vehicles: Array[String] = []
+var owned_properties: Array[String] = []
+var active_calls: Array[String] = []
+var _hud: CanvasLayer
+var _status_label: Label
+var _menu: PanelContainer
+
+const LOCATIONS := [
+    {"title":"معرض السيارات", "action":"dealership", "position":Vector3(0,0,-28), "color":Color(0.12,0.35,0.72)},
+    {"title":"البنك", "action":"bank", "position":Vector3(22,0,-28), "color":Color(0.12,0.55,0.32)},
+    {"title":"مكتب الوظائف", "action":"jobs", "position":Vector3(-22,0,-28), "color":Color(0.7,0.48,0.12)},
+    {"title":"مكتب العقارات", "action":"property", "position":Vector3(42,0,-28), "color":Color(0.5,0.3,0.65)},
+    {"title":"مركز الشرطة", "action":"police", "position":Vector3(-42,0,-28), "color":Color(0.1,0.22,0.55)},
+    {"title":"المستشفى", "action":"hospital", "position":Vector3(0,0,32), "color":Color(0.82,0.82,0.82)},
+    {"title":"المطافي", "action":"fire", "position":Vector3(22,0,32), "color":Color(0.78,0.12,0.08)},
+    {"title":"مركز الجيش", "action":"army", "position":Vector3(-22,0,32), "color":Color(0.34,0.42,0.22)},
+    {"title":"المطار", "action":"airport", "position":Vector3(52,0,32), "color":Color(0.15,0.48,0.65)},
+    {"title":"المحكمة والسجن", "action":"court", "position":Vector3(-52,0,32), "color":Color(0.38,0.38,0.42)}
+]
+
+func _ready() -> void:
+    _build_city_facilities()
+    _build_hud()
+    _refresh_status()
+
+func _build_city_facilities() -> void:
+    for item in LOCATIONS:
+        var building := StaticBody3D.new()
+        building.name = str(item.action).capitalize() + "Building"
+        building.position = item.position
+        add_child(building)
+
+        var mesh_instance := MeshInstance3D.new()
+        var mesh := BoxMesh.new()
+        mesh.size = Vector3(12, 7, 10)
+        mesh_instance.mesh = mesh
+        var material := StandardMaterial3D.new()
+        material.albedo_color = item.color
+        mesh_instance.material_override = material
+        mesh_instance.position.y = 3.5
+        building.add_child(mesh_instance)
+
+        var collision := CollisionShape3D.new()
+        var shape := BoxShape3D.new()
+        shape.size = Vector3(12, 7, 10)
+        collision.shape = shape
+        collision.position.y = 3.5
+        building.add_child(collision)
+
+        var sign := Label3D.new()
+        sign.text = str(item.title)
+        sign.position = Vector3(0, 8.2, -5.2)
+        sign.font_size = 36
+        sign.modulate = Color(1, 1, 1)
+        building.add_child(sign)
+
+func _build_hud() -> void:
+    _hud = CanvasLayer.new()
+    add_child(_hud)
+    var open_button := Button.new()
+    open_button.text = "📱 الهاتف والأنظمة"
+    open_button.position = Vector2(18, 18)
+    open_button.custom_minimum_size = Vector2(210, 56)
+    _hud.add_child(open_button)
+    open_button.pressed.connect(_toggle_menu)
+
+    _status_label = Label.new()
+    _status_label.position = Vector2(18, 82)
+    _status_label.add_theme_font_size_override("font_size", 20)
+    _hud.add_child(_status_label)
+
+    _menu = PanelContainer.new()
+    _menu.position = Vector2(250, 70)
+    _menu.custom_minimum_size = Vector2(360, 560)
+    _menu.visible = false
+    _hud.add_child(_menu)
+    var list := VBoxContainer.new()
+    list.add_theme_constant_override("separation", 5)
+    _menu.add_child(list)
+
+    var heading := Label.new()
+    heading.text = "هاتف ABDO - أنظمة المدينة"
+    heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    heading.add_theme_font_size_override("font_size", 23)
+    list.add_child(heading)
+
+    _add_menu_button(list, "معرض السيارات وشراء مركبة", "dealership")
+    _add_menu_button(list, "البنك والخزنة", "bank")
+    _add_menu_button(list, "الوظائف والرواتب", "jobs")
+    _add_menu_button(list, "العقارات بيع وإيجار", "property")
+    _add_menu_button(list, "الشرطة وتقديم بلاغ", "police")
+    _add_menu_button(list, "الإسعاف وطلب مساعدة", "hospital")
+    _add_menu_button(list, "المطافي وبلاغ حريق", "fire")
+    _add_menu_button(list, "الجيش والتقديم", "army")
+    _add_menu_button(list, "المطار والجوازات", "airport")
+    _add_menu_button(list, "المحكمة والسجن", "court")
+    _add_menu_button(list, "الهوية ورخصة القيادة", "identity")
+    _add_menu_button(list, "المتجر والمعدات", "store")
+    var close := Button.new()
+    close.text = "إغلاق الهاتف"
+    close.pressed.connect(func(): _menu.visible = false)
+    list.add_child(close)
+
+func _add_menu_button(parent: VBoxContainer, label_text: String, action: String) -> void:
+    var button := Button.new()
+    button.text = label_text
+    button.custom_minimum_size.y = 38
+    button.pressed.connect(func(): _run_system(action))
+    parent.add_child(button)
+
+func _toggle_menu() -> void:
+    _menu.visible = not _menu.visible
+
+func _run_system(action: String) -> void:
+    match action:
+        "dealership":
+            if cash >= 1200:
+                cash -= 1200
+                owned_vehicles.append("سيارة مدينة")
+                _notify("اشتريت سيارة جديدة. تقدر تجرب نظام المركبات.")
+            else:
+                _notify("رصيدك لا يكفي لشراء السيارة.")
+        "bank":
+            cash += 100
+            _notify("تمت إضافة مكافأة بنكية تجريبية 100 جنيه.")
+        "jobs":
+            player_job = "موظف خدمات المدينة"
+            cash += 250
+            _notify("أنهيت وردية عمل وحصلت على 250 جنيه.")
+        "property":
+            if cash >= 900:
+                cash -= 900
+                owned_properties.append("شقة سكنية")
+                _notify("تم شراء شقة تجريبية.")
+            else:
+                _notify("تحتاج 900 جنيه لشراء الشقة.")
+        "police":
+            active_calls.append("بلاغ مواطن")
+            _notify("تم تسجيل بلاغ تجريبي في مركز الشرطة.")
+        "hospital":
+            active_calls.append("طلب إسعاف")
+            _notify("تم إرسال طلب إسعاف تجريبي.")
+        "fire":
+            active_calls.append("بلاغ مطافي")
+            _notify("تم تسجيل بلاغ مطافي تجريبي.")
+        "army":
+            player_role = "متدرب بالجيش"
+            _notify("تم تسجيلك كمتدرب في نشاط الجيش داخل اللعبة.")
+        "airport":
+            has_passport = true
+            _notify("تم إصدار جواز سفر تجريبي. نظام الطيران ما زال قيد التطوير.")
+        "court":
+            if wanted_level > 0:
+                wanted_level = 0
+                _notify("تمت تسوية المخالفة التجريبية أمام المحكمة.")
+            else:
+                _notify("لا توجد قضايا مسجلة عليك حاليًا.")
+        "identity":
+            has_id = true
+            has_license = true
+            _notify("بطاقة الهوية ورخصة القيادة التجريبيتان جاهزتان.")
+        "store":
+            if cash >= 100:
+                cash -= 100
+                _notify("اشتريت مستلزمات عامة داخل اللعبة.")
+            else:
+                _notify("رصيدك لا يكفي.")
+    _refresh_status()
+
+func _notify(message: String) -> void:
+    _status_label.text = message
+
+func _refresh_status() -> void:
+    if is_instance_valid(_status_label):
+        _status_label.text = "الرصيد: " + str(cash) + " جنيه | الوظيفة: " + player_job + " | الدور: " + player_role
