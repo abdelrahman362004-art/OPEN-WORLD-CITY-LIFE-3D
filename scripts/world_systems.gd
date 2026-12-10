@@ -82,6 +82,7 @@ func _build_mission_board() -> void:
     _add_job_select_button(list, "سائق حافلة")
     _add_job_select_button(list, "متسابق")
     _add_job_select_button(list, "عضو فريق مافيا خيالي")
+    _add_job_select_button(list, "رئيس المافيا")
 
     _add_job_heading(list, "🚕 مهمات سائق التاكسي")
     _add_job_mission(list, "سائق تاكسي", "توصيل راكب إلى المطار", Vector3(52, 0, 32), 500)
@@ -128,6 +129,16 @@ func _build_mission_board() -> void:
     _add_job_mission(list, "متسابق", "سباق سيارات رياضية - الجولة 2", Vector3(-70, 0, -45), 750)
     _add_job_mission(list, "متسابق", "سباق موتوسيكلات - الجولة 1", Vector3(0, 0, -75), 500)
     _add_job_mission(list, "متسابق", "سباق موتوسيكلات - الجولة 2", Vector3(0, 0, 75), 650)
+
+    _add_job_heading(list, "👑 مهمات رئيس المافيا")
+    _add_job_mission(list, "رئيس المافيا", "تأسيس مقر الفريق", Vector3(100, 0, -30), 700)
+    _add_job_mission(list, "رئيس المافيا", "تكوين الفريق واختيار أعضائه", Vector3(110, 0, 30), 650)
+    _add_job_mission(list, "رئيس المافيا", "تحدي نفوذ أركيد في المنطقة", Vector3(0, 0, -110), 850)
+    _add_job_mission(list, "رئيس المافيا", "استرجاع سيارة الفريق", Vector3(110, 0, 30), 750)
+    _add_job_mission(list, "رئيس المافيا", "حماية مقر الفريق في تحدي دفاعي", Vector3(100, 0, -30), 900)
+    _add_job_mission(list, "رئيس المافيا", "حل نزاع بين فريقين", Vector3(-110, 0, 30), 800)
+    _add_job_mission(list, "رئيس المافيا", "إدارة أموال وممتلكات الفريق", Vector3(22, 0, -28), 700)
+    _add_job_mission(list, "رئيس المافيا", "مواجهة الزعيم المنافس في تحدي نهائي", Vector3(0, 0, -110), 1200)
 
     _add_job_heading(list, "🕶️ مهمات فريق المافيا الخيالي")
     _add_job_mission(list, "عضو فريق مافيا خيالي", "تحدي نفوذ أركيد في الحي", Vector3(100, 0, -30), 550)
