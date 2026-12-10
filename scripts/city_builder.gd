@@ -13,6 +13,7 @@ const BUILDING_COLORS := [
 func _ready() -> void:
     _build_roads()
     _build_districts()
+    _build_egyptian_flags()
 
 func _build_roads() -> void:
     _add_box("MainRoad", Vector3(0, -0.42, 0), Vector3(80, 0.12, 12), ROAD_MATERIAL, false)
@@ -63,3 +64,60 @@ func _add_box(node_name: String, pos: Vector3, box_size: Vector3, color: Color, 
         collision.shape = shape
         body.add_child(collision)
         add_child(body)
+
+
+func _build_egyptian_flags() -> void:
+    # Every decorative flag in the city uses the Egyptian red-white-black tricolor.
+    var flag_sites := [
+        Vector3(-18, 0, -12.7),
+        Vector3(18, 0, -12.7),
+        Vector3(-18, 0, 23.3),
+        Vector3(18, 0, 23.3),
+        Vector3(-32, 0, -12.7),
+        Vector3(32, 0, -12.7)
+    ]
+    for i in range(flag_sites.size()):
+        _add_egyptian_flag(flag_sites[i], i)
+
+func _add_egyptian_flag(site: Vector3, index: int) -> void:
+    var pole := MeshInstance3D.new()
+    pole.name = "EgyptFlagPole" + str(index)
+    var pole_mesh := CylinderMesh.new()
+    pole_mesh.top_radius = 0.035
+    pole_mesh.bottom_radius = 0.05
+    pole_mesh.height = 3.2
+    pole.mesh = pole_mesh
+    var pole_material := StandardMaterial3D.new()
+    pole_material.albedo_color = Color(0.72, 0.74, 0.77)
+    pole.material_override = pole_material
+    pole.position = site + Vector3(0, 1.6, 0)
+    add_child(pole)
+
+    _add_flag_stripe("EgyptFlagRed" + str(index), site + Vector3(0.72, 2.65, 0), Color(0.82, 0.08, 0.12))
+    _add_flag_stripe("EgyptFlagWhite" + str(index), site + Vector3(0.72, 2.35, 0), Color(0.96, 0.96, 0.92))
+    _add_flag_stripe("EgyptFlagBlack" + str(index), site + Vector3(0.72, 2.05, 0), Color(0.08, 0.08, 0.09))
+
+    var emblem := MeshInstance3D.new()
+    emblem.name = "EgyptFlagGoldenEmblem" + str(index)
+    var emblem_mesh := SphereMesh.new()
+    emblem_mesh.radius = 0.09
+    emblem_mesh.height = 0.12
+    emblem.mesh = emblem_mesh
+    var gold := StandardMaterial3D.new()
+    gold.albedo_color = Color(0.78, 0.58, 0.18)
+    emblem.material_override = gold
+    emblem.position = site + Vector3(0.72, 2.35, -0.075)
+    add_child(emblem)
+
+func _add_flag_stripe(node_name: String, pos: Vector3, color: Color) -> void:
+    var stripe := MeshInstance3D.new()
+    stripe.name = node_name
+    var stripe_mesh := BoxMesh.new()
+    stripe_mesh.size = Vector3(1.35, 0.3, 0.045)
+    stripe.mesh = stripe_mesh
+    var stripe_material := StandardMaterial3D.new()
+    stripe_material.albedo_color = color
+    stripe_material.roughness = 0.9
+    stripe.material_override = stripe_material
+    stripe.position = pos
+    add_child(stripe)
