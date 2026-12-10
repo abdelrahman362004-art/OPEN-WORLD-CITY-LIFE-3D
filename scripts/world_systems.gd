@@ -109,6 +109,13 @@ func _build_hud() -> void:
     _add_menu_button(list, "المحكمة والسجن", "court")
     _add_menu_button(list, "الهوية ورخصة القيادة", "identity")
     _add_menu_button(list, "المتجر والمعدات", "store")
+    _add_menu_button(list, "الجرائم والمخالفات", "crime")
+    _add_menu_button(list, "السجن والترحيل", "prison")
+    _add_menu_button(list, "الإشارات والرادار", "traffic")
+    _add_menu_button(list, "الشريك والعصابة", "gang")
+    _add_menu_button(list, "السكان والأحياء", "citizens")
+    _add_menu_button(list, "التكسير والتفاعل", "environment")
+    _add_menu_button(list, "الطيران العسكري", "military_air")
     var close := Button.new()
     close.text = "إغلاق الهاتف"
     close.pressed.connect(func(): _menu.visible = false)
@@ -178,6 +185,27 @@ func _run_system(action: String) -> void:
                 _notify("اشتريت مستلزمات عامة داخل اللعبة.")
             else:
                 _notify("رصيدك لا يكفي.")
+        "crime":
+            wanted_level = mini(wanted_level + 1, 5)
+            _notify("تم تسجيل مخالفة خيالية. مستوى المطاردة: " + str(wanted_level))
+        "prison":
+            if wanted_level > 0:
+                in_jail = true
+                wanted_level = 0
+                _notify("تم نقلك إلى السجن داخل اللعبة. المحكمة تقدر تراجع القضية.")
+            else:
+                _notify("لا توجد أحكام أو مخالفات تستدعي السجن.")
+        "traffic":
+            _notify("نظام الإشارات والرادار: نقطة مرور تجريبية. الربط المروري الكامل قيد التطوير.")
+        "gang":
+            player_role = "قائد فريق"
+            _notify("تم تعيين شريك وفريق مرافق تجريبي. إدارة الشخصيات قيد التطوير.")
+        "citizens":
+            _notify("الأحياء السكنية: تصنيف السكان إلى مستويات معيشة مختلفة قيد التطوير.")
+        "environment":
+            _notify("التفاعل مع البيئة والتكسير التجريبي قيد التطوير.")
+        "military_air":
+            _notify("تم فتح قائمة الطيران العسكري. المركبات والمهام العسكرية قيد التطوير.")
     _refresh_status()
 
 func _notify(message: String) -> void:
