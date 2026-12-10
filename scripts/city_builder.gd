@@ -1,0 +1,65 @@
+extends Node3D
+
+# Procedural starter city: simple low-poly blocks designed for mobile performance.
+const ROAD_MATERIAL := Color(0.12, 0.14, 0.16)
+const SIDEWALK_MATERIAL := Color(0.42, 0.44, 0.45)
+const BUILDING_COLORS := [
+    Color(0.72, 0.70, 0.65),
+    Color(0.58, 0.64, 0.70),
+    Color(0.72, 0.62, 0.52),
+    Color(0.55, 0.62, 0.56)
+]
+
+func _ready() -> void:
+    _build_roads()
+    _build_districts()
+
+func _build_roads() -> void:
+    _add_box("MainRoad", Vector3(0, -0.42, 0), Vector3(80, 0.12, 12), ROAD_MATERIAL, false)
+    _add_box("CrossRoad", Vector3(0, -0.41, 0), Vector3(12, 0.13, 80), ROAD_MATERIAL, false)
+    for i in range(-3, 4):
+        var z := float(i) * 10.0
+        _add_box("RoadMark", Vector3(0, -0.34, z), Vector3(3.0, 0.025, 0.18), Color(0.92, 0.88, 0.68), false)
+    _add_box("SidewalkNorth", Vector3(0, -0.28, -7.2), Vector3(80, 0.25, 2.2), SIDEWALK_MATERIAL, false)
+    _add_box("SidewalkSouth", Vector3(0, -0.28, 7.2), Vector3(80, 0.25, 2.2), SIDEWALK_MATERIAL, false)
+    _add_box("SidewalkEast", Vector3(7.2, -0.28, 0), Vector3(2.2, 0.25, 80), SIDEWALK_MATERIAL, false)
+    _add_box("SidewalkWest", Vector3(-7.2, -0.28, 0), Vector3(2.2, 0.25, 80), SIDEWALK_MATERIAL, false)
+
+func _build_districts() -> void:
+    var lots := [
+        Vector3(-18, 0, -18), Vector3(18, 0, -18),
+        Vector3(-18, 0, 18), Vector3(18, 0, 18),
+        Vector3(-32, 0, -18), Vector3(32, 0, -18),
+        Vector3(-32, 0, 18), Vector3(32, 0, 18)
+    ]
+    var names := ["PoliceStation", "Hospital", "FireStation", "Bank", "Shops", "Apartments", "CityOffice", "Garage"]
+    for i in range(lots.size()):
+        var lot: Vector3 = lots[i]
+        var height := 7.0 + float((i * 3) % 5) * 2.0
+        var size := Vector3(10.0, height, 10.0)
+        var color: Color = BUILDING_COLORS[i % BUILDING_COLORS.size()]
+        _add_box(names[i], Vector3(lot.x, height * 0.5 - 0.35, lot.z), size, color, true)
+        _add_box(names[i] + "Entrance", Vector3(lot.x, 0.65, lot.z + 5.08), Vector3(2.2, 1.3, 0.16), Color(0.18, 0.22, 0.26), false)
+
+func _add_box(node_name: String, pos: Vector3, box_size: Vector3, color: Color, solid: bool) -> void:
+    var mesh_instance := MeshInstance3D.new()
+    mesh_instance.name = node_name + "Mesh"
+    var box_mesh := BoxMesh.new()
+    box_mesh.size = box_size
+    mesh_instance.mesh = box_mesh
+    var material := StandardMaterial3D.new()
+    material.albedo_color = color
+    material.roughness = 0.86
+    mesh_instance.material_override = material
+    mesh_instance.position = pos
+    add_child(mesh_instance)
+    if solid:
+        var body := StaticBody3D.new()
+        body.name = node_name + "Collision"
+        body.position = pos
+        var collision := CollisionShape3D.new()
+        var shape := BoxShape3D.new()
+        shape.size = box_size
+        collision.shape = shape
+        body.add_child(collision)
+        add_child(body)
