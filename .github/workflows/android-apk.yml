@@ -1,0 +1,43 @@
+name: Android APK build
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Prepare Godot export templates
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates
+          if [ -d /root/.local/share/godot/export_templates/4.3.stable ]; then
+            cp -a /root/.local/share/godot/export_templates/4.3.stable ~/.local/share/godot/export_templates/
+          fi
+          mkdir -p ~/.config/godot
+          if [ -f /root/.config/godot/editor_settings-4.3.tres ]; then
+            cp /root/.config/godot/editor_settings-4.3.tres ~/.config/godot/
+          fi
+
+      - name: Import project
+        run: godot --headless --editor --path . --quit
+
+      - name: Export debug APK
+        run: |
+          mkdir -p build/android
+          godot --headless --path . --export-debug "Android" build/android/OPEN_WORLD_CITY_LIFE_3D.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: OPEN-WORLD-CITY-LIFE-3D-Android-APK
+          path: build/android/OPEN_WORLD_CITY_LIFE_3D.apk
+          if-no-files-found: error
+          retention-days: 14
