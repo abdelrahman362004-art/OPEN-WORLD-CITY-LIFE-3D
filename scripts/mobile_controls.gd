@@ -11,6 +11,11 @@ func _ready() -> void:
     _make_button("▶", "move_right", Vector2(190, -100))
     _make_button("قفز", "jump", Vector2(-112, -115), true)
     _make_button("جري", "sprint", Vector2(-112, -205), true)
+    _make_button("دخول / نزول", "vehicle_enter", Vector2(-170, -300), true)
+    _make_button("تقدم", "vehicle_forward", Vector2(-112, -390), true)
+    _make_button("رجوع", "vehicle_back", Vector2(-112, -300), true)
+    _make_button("يمين", "vehicle_right", Vector2(-25, -300), true)
+    _make_button("شمال", "vehicle_left", Vector2(-200, -300), true)
     _make_phone_button()
     _make_phone_panel()
 
@@ -21,7 +26,7 @@ func _make_button(label_text: String, action: String, offset: Vector2, right_sid
     button.position = Vector2(offset.x, get_viewport_rect().size.y + offset.y)
     if right_side:
         button.position.x = get_viewport_rect().size.x - BUTTON_SIZE.x + offset.x
-    button.add_theme_font_size_override("font_size", 22)
+    button.add_theme_font_size_override("font_size", 18)
     button.modulate = Color(1, 1, 1, 0.82)
     add_child(button)
     button.button_down.connect(func(): Input.action_press(action))
