@@ -17,6 +17,10 @@ var active_calls: Array[String] = []
 var _hud: CanvasLayer
 var _status_label: Label
 var _menu: PanelContainer
+var _mission_panel: PanelContainer
+var _mission_target: Label3D
+var _active_mission: Dictionary = {}
+var _mission_active := false
 
 const LOCATIONS := [
     {"title":"معرض السيارات", "action":"dealership", "position":Vector3(0,0,-28), "color":Color(0.12,0.35,0.72)},
@@ -36,6 +40,74 @@ func _ready() -> void:
     _build_city_facilities()
     _build_hud()
     _refresh_status()
+    _build_mission_board()
+
+func _process(_delta: float) -> void:
+    if not _mission_active:
+        return
+    var player := get_parent().get_node_or_null("Player") as Node3D
+    if not is_instance_valid(player):
+        return
+    var target: Vector3 = _active_mission.get("position", Vector3.ZERO)
+    if player.global_position.distance_to(target) <= 4.0:
+        _complete_mission()
+
+func _build_mission_board() -> void:
+    _mission_panel = PanelContainer.new()
+    _mission_panel.position = Vector2(250, 90)
+    _mission_panel.custom_minimum_size = Vector2(340, 360)
+    _mission_panel.visible = false
+    _hud.add_child(_mission_panel)
+    var list := VBoxContainer.new()
+    _mission_panel.add_child(list)
+    var heading := Label.new()
+    heading.text = "لوحة المهمات - مدينة القاهرة"
+    heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    heading.add_theme_font_size_override("font_size", 21)
+    list.add_child(heading)
+    _add_mission_button(list, "توصيل طلب إلى البنك · 350 جنيه", "توصيل طلب", Vector3(22, 0, -28), 350)
+    _add_mission_button(list, "زيارة المستشفى ومساعدة مواطن · 400 جنيه", "مساعدة مواطن", Vector3(0, 0, 32), 400)
+    _add_mission_button(list, "توصيل راكب إلى المطار · 500 جنيه", "توصيل راكب", Vector3(52, 0, 32), 500)
+    _add_mission_button(list, "تسليم مستندات لمكتب الوظائف · 300 جنيه", "تسليم مستندات", Vector3(-22, 0, -28), 300)
+    _add_mission_button(list, "جولة سياحية إلى معرض السيارات · 250 جنيه", "جولة سياحية", Vector3(0, 0, -28), 250)
+    var close := Button.new()
+    close.text = "إغلاق المهمات"
+    close.pressed.connect(func(): _mission_panel.visible = false)
+    list.add_child(close)
+    _mission_target = Label3D.new()
+    _mission_target.text = "🎯 وجهة المهمة"
+    _mission_target.font_size = 32
+    _mission_target.modulate = Color(1.0, 0.85, 0.15)
+    _mission_target.visible = false
+    get_parent().add_child(_mission_target)
+
+func _add_mission_button(parent: VBoxContainer, title: String, mission_name: String, target: Vector3, reward: int) -> void:
+    var button := Button.new()
+    button.text = title
+    button.custom_minimum_size.y = 48
+    button.pressed.connect(func(): _start_mission(mission_name, target, reward))
+    parent.add_child(button)
+
+func _start_mission(mission_name: String, target: Vector3, reward: int) -> void:
+    if _mission_active:
+        _notify("أنهِ المهمة الحالية أولاً.")
+        return
+    _active_mission = {"name": mission_name, "position": target, "reward": reward}
+    _mission_active = true
+    _mission_panel.visible = false
+    _mission_target.global_position = target + Vector3(0, 3.0, 0)
+    _mission_target.visible = true
+    _notify("بدأت مهمة: " + mission_name + " — اتجه إلى علامة الهدف الذهبية.")
+
+func _complete_mission() -> void:
+    cash += int(_active_mission.get("reward", 0))
+    var completed_name := str(_active_mission.get("name", "المهمة"))
+    _mission_active = false
+    _active_mission.clear()
+    _mission_target.visible = false
+    _notify("أحسنت! أنهيت " + completed_name + " وحصلت على المكافأة.")
+    _refresh_status()
+    _save_game()
 
 func _build_city_facilities() -> void:
     for item in LOCATIONS:
@@ -109,6 +181,7 @@ func _build_hud() -> void:
     _add_menu_button(list, "المطار والجوازات", "airport")
     _add_menu_button(list, "المحكمة والسجن", "court")
     _add_menu_button(list, "الهوية ورخصة القيادة", "identity")
+    _add_menu_button(list, "لوحة المهمات والتحديات", "missions")
     _add_menu_button(list, "المتجر والمعدات", "store")
     _add_menu_button(list, "الجرائم والمخالفات", "crime")
     _add_menu_button(list, "السجن والترحيل", "prison")
@@ -134,6 +207,9 @@ func _toggle_menu() -> void:
 
 func _run_system(action: String) -> void:
     match action:
+        "missions":
+            _mission_panel.visible = true
+            _menu.visible = false
         "dealership":
             if cash >= 1200:
                 cash -= 1200
