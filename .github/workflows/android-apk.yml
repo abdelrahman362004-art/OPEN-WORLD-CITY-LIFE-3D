@@ -17,6 +17,8 @@ jobs:
 
       - name: Install Godot Android export templates and configure SDK
         run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install "platform-tools" "platforms;android-33" "build-tools;33.0.2"
           mkdir -p ~/.local/share/godot/export_templates/4.3.stable
           wget -q https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz -O /tmp/godot-templates.tpz
           unzip -oq /tmp/godot-templates.tpz -d /tmp/godot-templates
