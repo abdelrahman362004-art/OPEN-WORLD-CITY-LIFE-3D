@@ -28,6 +28,10 @@ move_right={
 "deadzone": 0.2,
 "events": []
 }
+sprint={
+"deadzone": 0.2,
+"events": []
+}
 jump={
 "deadzone": 0.2,
 "events": []
