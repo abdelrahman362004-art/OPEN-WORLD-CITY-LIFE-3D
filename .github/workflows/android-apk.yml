@@ -21,7 +21,7 @@ jobs:
       - name: Install Godot Android export templates and configure SDK
         run: |
           yes | sdkmanager --sdk_root="$ANDROID_HOME" --licenses >/dev/null || true
-          sdkmanager --sdk_root="$ANDROID_HOME" --install "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          sdkmanager --sdk_root="$ANDROID_HOME" --install "platform-tools" "platforms;android-34" "build-tools;34.0.0" "cmdline-tools;latest" "cmake;3.10.2.4988404" "ndk;23.2.8568313"
           test -x "$ANDROID_HOME/build-tools/34.0.0/aapt"
           test -d "$ANDROID_HOME/platforms/android-34"
           mkdir -p ~/.local/share/godot/export_templates/4.3.stable
@@ -46,7 +46,7 @@ jobs:
       - name: Export debug APK
         run: |
           mkdir -p build/android
-          godot --headless --verbose --path . --export-debug "Android" build/android/OPEN_WORLD_CITY_LIFE_3D.apk > build/android/export.log 2>&1 || { cat build/android/export.log; exit 1; }
+          GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$HOME/.android/debug.keystore" GODOT_ANDROID_KEYSTORE_DEBUG_USER="androiddebugkey" GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD="android" godot --headless --verbose --path . --export-debug "Android" build/android/OPEN_WORLD_CITY_LIFE_3D.apk > build/android/export.log 2>&1 || { cat build/android/export.log; exit 1; }
           cat build/android/export.log
 
       - name: Verify APK
