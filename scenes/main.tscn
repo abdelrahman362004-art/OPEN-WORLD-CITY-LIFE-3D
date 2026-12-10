@@ -69,3 +69,43 @@ script = ExtResource("2_mobile_controls")
 [node name="StarterCar" type="CharacterBody3D" parent="."]
 position = Vector3(4, 0.8, -3)
 script = ExtResource("5_vehicle_controller")
+
+[node name="Motorcycle" type="CharacterBody3D" parent="."]
+position = Vector3(10, 0.8, -3)
+script = ExtResource("5_vehicle_controller")
+vehicle_type = "motorcycle"
+
+[node name="Bicycle" type="CharacterBody3D" parent="."]
+position = Vector3(16, 0.8, -3)
+script = ExtResource("5_vehicle_controller")
+vehicle_type = "bicycle"
+drive_speed = 8.0
+
+[node name="Microbus" type="CharacterBody3D" parent="."]
+position = Vector3(22, 0.8, -3)
+script = ExtResource("5_vehicle_controller")
+vehicle_type = "microbus"
+drive_speed = 12.0
+
+[node name="Truck" type="CharacterBody3D" parent="."]
+position = Vector3(29, 0.8, -3)
+script = ExtResource("5_vehicle_controller")
+vehicle_type = "truck"
+drive_speed = 10.0
+
+[node name="PassengerAirplane" type="CharacterBody3D" parent="."]
+position = Vector3(0, 0.9, 18)
+script = ExtResource("5_vehicle_controller")
+vehicle_type = "airplane"
+drive_speed = 34.0
+reverse_speed = 4.0
+turn_speed = 0.65
+acceleration = 8.0
+
+[node name="Helicopter" type="CharacterBody3D" parent="."]
+position = Vector3(15, 1.0, 18)
+script = ExtResource("5_vehicle_controller")
+vehicle_type = "helicopter"
+drive_speed = 22.0
+reverse_speed = 5.0
+turn_speed = 1.2
