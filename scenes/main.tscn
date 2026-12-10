@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/mobile_controls.gd" id="2_mobile_controls"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/player_visual.gd" id="4_player_visual"]
 [ext_resource type="Script" path="res://scripts/vehicle_controller.gd" id="5_vehicle_controller"]
 [ext_resource type="Script" path="res://scripts/world_systems.gd" id="6_world_systems"]
+[ext_resource type="Script" path="res://scripts/city_life_runtime.gd" id="7_city_life_runtime"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
 size = Vector3(80, 1, 80)
@@ -24,6 +25,9 @@ script = ExtResource("3_city_builder")
 
 [node name="WorldSystems" type="Node3D" parent="."]
 script = ExtResource("6_world_systems")
+
+[node name="CityLifeRuntime" type="Node3D" parent="."]
+script = ExtResource("7_city_life_runtime")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 rotation = Vector3(-0.9, -0.5, 0)
