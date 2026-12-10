@@ -7,15 +7,27 @@ var _weather_timer := 0.0
 var _rain_active := false
 var _weather_label: Label3D
 var _pedestrians: Array[Node3D] = []
+var _player: Node3D
+var _gps_label: Label
 
 func _ready() -> void:
     _sun = get_parent().get_node_or_null("DirectionalLight3D") as DirectionalLight3D
+    _player = get_parent().get_node_or_null("Player") as Node3D
+    var hud := CanvasLayer.new()
+    add_child(hud)
+    _gps_label = Label.new()
+    _gps_label.position = Vector2(18, 120)
+    _gps_label.add_theme_font_size_override("font_size", 18)
+    hud.add_child(_gps_label)
     _build_traffic_lights()
     _build_pedestrians()
     _build_weather_marker()
 
 func _process(delta: float) -> void:
     _elapsed = fmod(_elapsed + delta, cycle_seconds)
+    if is_instance_valid(_gps_label) and is_instance_valid(_player):
+        var p := _player.global_position
+        _gps_label.text = "GPS | X: " + str(snappedf(p.x, 0.1)) + "  Z: " + str(snappedf(p.z, 0.1))
     var phase := _elapsed / cycle_seconds
     var daylight := maxf(0.12, sin(phase * TAU - PI * 0.5) * 0.5 + 0.5)
     if is_instance_valid(_sun):
