@@ -69,9 +69,9 @@ func take_damage(amount: float) -> void:
     remaining -= absorbed
     health = maxf(0.0, health - remaining)
     _camera_shake = 1.0
-    _damage_flash.color.a = 0.28
+    _damage_flash.color = Color(0.72, 0.02, 0.02, 0.28)
     var tween := create_tween()
-    tween.tween_property(_damage_flash, "color:a", 0.0, 0.32)
+    tween.tween_property(_damage_flash, "color", Color(0.72, 0.02, 0.02, 0.0), 0.32)
     _refresh_combat_hud()
     if health <= 0.0:
         _action_label.text = "تم إغماؤك داخل اللعبة — ارجع للمستشفى"
