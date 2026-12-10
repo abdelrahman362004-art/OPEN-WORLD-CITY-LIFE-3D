@@ -37,6 +37,31 @@ jump={
 "events": []
 }
 
+vehicle_enter={
+"deadzone": 0.2,
+"events": []
+}
+
+vehicle_forward={
+"deadzone": 0.2,
+"events": []
+}
+
+vehicle_back={
+"deadzone": 0.2,
+"events": []
+}
+
+vehicle_left={
+"deadzone": 0.2,
+"events": []
+}
+
+vehicle_right={
+"deadzone": 0.2,
+"events": []
+}
+
 [rendering]
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
