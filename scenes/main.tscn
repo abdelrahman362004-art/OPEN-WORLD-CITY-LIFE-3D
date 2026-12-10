@@ -109,3 +109,39 @@ vehicle_type = "helicopter"
 drive_speed = 22.0
 reverse_speed = 5.0
 turn_speed = 1.2
+
+[node name="SportsCarBlue" type="CharacterBody3D" parent="."]
+position = Vector3(-5, 0.8, -10)
+script = ExtResource("5_vehicle_controller")
+vehicle_type = "sports_car"
+drive_speed = 27.0
+reverse_speed = 9.0
+turn_speed = 2.0
+acceleration = 16.0
+
+[node name="SportsCarRed" type="CharacterBody3D" parent="."]
+position = Vector3(2, 0.8, -10)
+script = ExtResource("5_vehicle_controller")
+vehicle_type = "sports_car"
+drive_speed = 29.0
+reverse_speed = 9.0
+turn_speed = 2.0
+acceleration = 17.0
+
+[node name="SportBikeRed" type="CharacterBody3D" parent="."]
+position = Vector3(10, 0.8, -10)
+script = ExtResource("5_vehicle_controller")
+vehicle_type = "sport_bike"
+drive_speed = 25.0
+reverse_speed = 6.0
+turn_speed = 2.3
+acceleration = 18.0
+
+[node name="SportBikeBlack" type="CharacterBody3D" parent="."]
+position = Vector3(15, 0.8, -10)
+script = ExtResource("5_vehicle_controller")
+vehicle_type = "sport_bike"
+drive_speed = 26.0
+reverse_speed = 6.0
+turn_speed = 2.3
+acceleration = 18.0
