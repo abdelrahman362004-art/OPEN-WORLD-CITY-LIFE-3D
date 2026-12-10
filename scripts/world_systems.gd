@@ -96,6 +96,15 @@ func _build_mission_board() -> void:
     _add_mission_button(list, "سباق موتوسيكلات - الجولة 3 · 800 جنيه", "سباق موتوسيكلات 3", Vector3(90, 0, 0), 800)
     _add_mission_button(list, "سباق موتوسيكلات - الجولة 4 · 950 جنيه", "سباق موتوسيكلات 4", Vector3(-90, 0, 0), 950)
 
+    # مهمات مافيا خيالية بطابع أركيد غير مسلح
+    _add_mission_button(list, "تحدي نفوذ الفريق في الحي الأول · 550 جنيه", "نفوذ الحي الأول", Vector3(100, 0, -30), 550)
+    _add_mission_button(list, "تحدي نفوذ الفريق في الحي الثاني · 650 جنيه", "نفوذ الحي الثاني", Vector3(-100, 0, -30), 650)
+    _add_mission_button(list, "استرجاع سيارة الفريق وإعادتها للجراج · 700 جنيه", "استرجاع سيارة الفريق", Vector3(110, 0, 30), 700)
+    _add_mission_button(list, "توصيل شخصية مهمة لمكان آمن · 600 جنيه", "توصيل الشخصية المهمة", Vector3(-110, 0, 30), 600)
+    _add_mission_button(list, "سباق فريق ضد فريق · 800 جنيه", "سباق فريق ضد فريق", Vector3(0, 0, 110), 800)
+    _add_mission_button(list, "استعادة حقيبة الفريق المفقودة · 500 جنيه", "استعادة الحقيبة", Vector3(0, 0, -110), 500)
+    _add_mission_button(list, "تحدي حراسة مقر الفريق · 750 جنيه", "حراسة المقر", Vector3(120, 0, 0), 750)
+    _add_mission_button(list, "تحدي توصيل شحنة قانونية بسرية داخل اللعبة · 450 جنيه", "توصيل الشحنة", Vector3(-120, 0, 0), 450)
     var close := Button.new()
     close.text = "إغلاق المهمات"
     close.pressed.connect(func(): _mission_panel.visible = false)
