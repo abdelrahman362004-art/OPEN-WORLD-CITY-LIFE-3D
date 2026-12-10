@@ -70,6 +70,7 @@ func _build_mission_board() -> void:
     _add_mission_button(list, "توصيل راكب إلى المطار · 500 جنيه", "توصيل راكب", Vector3(52, 0, 32), 500)
     _add_mission_button(list, "تسليم مستندات لمكتب الوظائف · 300 جنيه", "تسليم مستندات", Vector3(-22, 0, -28), 300)
     _add_mission_button(list, "جولة سياحية إلى معرض السيارات · 250 جنيه", "جولة سياحية", Vector3(0, 0, -28), 250)
+    _add_mission_button(list, "استرجاع مقتنيات مسروقة وتسليمها للشرطة · 450 جنيه", "استرجاع المقتنيات", Vector3(-42, 0, -28), 450)
     var close := Button.new()
     close.text = "إغلاق المهمات"
     close.pressed.connect(func(): _mission_panel.visible = false)
