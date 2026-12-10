@@ -58,8 +58,12 @@ func _build_mission_board() -> void:
     _mission_panel.custom_minimum_size = Vector2(340, 360)
     _mission_panel.visible = false
     _hud.add_child(_mission_panel)
+    var scroll := ScrollContainer.new()
+    scroll.custom_minimum_size = Vector2(330, 310)
+    _mission_panel.add_child(scroll)
     var list := VBoxContainer.new()
-    _mission_panel.add_child(list)
+    list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+    scroll.add_child(list)
     var heading := Label.new()
     heading.text = "لوحة المهمات - مدينة القاهرة"
     heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -70,7 +74,28 @@ func _build_mission_board() -> void:
     _add_mission_button(list, "توصيل راكب إلى المطار · 500 جنيه", "توصيل راكب", Vector3(52, 0, 32), 500)
     _add_mission_button(list, "تسليم مستندات لمكتب الوظائف · 300 جنيه", "تسليم مستندات", Vector3(-22, 0, -28), 300)
     _add_mission_button(list, "جولة سياحية إلى معرض السيارات · 250 جنيه", "جولة سياحية", Vector3(0, 0, -28), 250)
-    _add_mission_button(list, "استرجاع مقتنيات مسروقة وتسليمها للشرطة · 450 جنيه", "استرجاع المقتنيات", Vector3(-42, 0, -28), 450)
+    _add_mission_button(list, "استرجاع مقتنيات وتسليمها للشرطة · 450 جنيه", "استرجاع المقتنيات", Vector3(-42, 0, -28), 450)
+
+    # مهام خدمات ومغامرات إضافية
+    _add_mission_button(list, "توصيل أدوية للصيدلية · 280 جنيه", "توصيل أدوية", Vector3(22, 0, 32), 280)
+    _add_mission_button(list, "نقل حقيبة للمحطة · 320 جنيه", "نقل حقيبة", Vector3(-22, 0, 32), 320)
+    _add_mission_button(list, "مساعدة سائح في وسط البلد · 260 جنيه", "مساعدة سائح", Vector3(42, 0, -28), 260)
+    _add_mission_button(list, "توصيل طرد لمركز الشرطة · 300 جنيه", "توصيل طرد", Vector3(-42, 0, -28), 300)
+    _add_mission_button(list, "إيصال موظف للمطار · 420 جنيه", "إيصال موظف", Vector3(52, 0, 32), 420)
+    _add_mission_button(list, "توصيل معدات للمطافي · 360 جنيه", "معدات المطافي", Vector3(22, 0, 32), 360)
+    _add_mission_button(list, "زيارة مكتب العقارات · 240 جنيه", "مهمة العقارات", Vector3(42, 0, -28), 240)
+    _add_mission_button(list, "تسليم أوراق للمحكمة · 310 جنيه", "أوراق المحكمة", Vector3(-52, 0, 32), 310)
+
+    # تحديات سباق أركيد للوصول إلى خط النهاية
+    _add_mission_button(list, "سباق سيارات رياضية - الجولة 1 · 600 جنيه", "سباق سيارات 1", Vector3(70, 0, -45), 600)
+    _add_mission_button(list, "سباق سيارات رياضية - الجولة 2 · 750 جنيه", "سباق سيارات 2", Vector3(-70, 0, -45), 750)
+    _add_mission_button(list, "سباق سيارات رياضية - الجولة 3 · 900 جنيه", "سباق سيارات 3", Vector3(75, 0, 45), 900)
+    _add_mission_button(list, "سباق شوارع أركيد - الجولة 4 · 1000 جنيه", "سباق سيارات 4", Vector3(-75, 0, 45), 1000)
+    _add_mission_button(list, "سباق موتوسيكلات - الجولة 1 · 500 جنيه", "سباق موتوسيكلات 1", Vector3(0, 0, -75), 500)
+    _add_mission_button(list, "سباق موتوسيكلات - الجولة 2 · 650 جنيه", "سباق موتوسيكلات 2", Vector3(0, 0, 75), 650)
+    _add_mission_button(list, "سباق موتوسيكلات - الجولة 3 · 800 جنيه", "سباق موتوسيكلات 3", Vector3(90, 0, 0), 800)
+    _add_mission_button(list, "سباق موتوسيكلات - الجولة 4 · 950 جنيه", "سباق موتوسيكلات 4", Vector3(-90, 0, 0), 950)
+
     var close := Button.new()
     close.text = "إغلاق المهمات"
     close.pressed.connect(func(): _mission_panel.visible = false)
