@@ -21,7 +21,7 @@ func _ready() -> void:
     hud.add_child(_gps_label)
     _build_traffic_lights()
     _build_pedestrians()
-    _build_weather_marker()
+    _build_weather_marker()\n    _build_arcade_targets()
 
 func _process(delta: float) -> void:
     _elapsed = fmod(_elapsed + delta, cycle_seconds)
@@ -109,3 +109,13 @@ func _build_pedestrians() -> void:
         person.add_child(head)
         add_child(person)
         _pedestrians.append(person)
+
+func _build_arcade_targets() -> void:
+    var target_script := load("res://scripts/arcade_target.gd")
+    if target_script == null:
+        return
+    for spot in [Vector3(0, 0, -18), Vector3(5, 0, -18), Vector3(-5, 0, -18)]:
+        var target := StaticBody3D.new()
+        target.set_script(target_script)
+        target.position = spot
+        get_parent().add_child(target)
