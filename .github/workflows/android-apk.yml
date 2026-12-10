@@ -46,7 +46,8 @@ jobs:
       - name: Export debug APK
         run: |
           mkdir -p build/android
-          godot --headless --verbose --path . --export-debug "Android" build/android/OPEN_WORLD_CITY_LIFE_3D.apk 2>&1 | tee build/android/export.log
+          godot --headless --verbose --path . --export-debug "Android" build/android/OPEN_WORLD_CITY_LIFE_3D.apk > build/android/export.log 2>&1 || { cat build/android/export.log; exit 1; }
+          cat build/android/export.log
 
       - name: Verify APK
         run: test -s build/android/OPEN_WORLD_CITY_LIFE_3D.apk
