@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-@export_enum("car", "motorcycle", "bicycle", "microbus", "truck", "airplane", "helicopter") var vehicle_type: String = "car"
+@export_enum("car", "sports_car", "motorcycle", "sport_bike", "bicycle", "microbus", "truck", "airplane", "helicopter") var vehicle_type: String = "car"
 @export var drive_speed: float = 15.0
 @export var reverse_speed: float = 7.0
 @export var turn_speed: float = 1.8
@@ -78,6 +78,10 @@ func _build_vehicle() -> void:
     match vehicle_type:
         "motorcycle":
             _build_two_wheeler(false)
+        "sport_bike":
+            _build_sport_bike()
+        "sports_car":
+            _build_sport_car()
         "bicycle":
             _build_two_wheeler(true)
         "microbus":
@@ -90,6 +94,19 @@ func _build_vehicle() -> void:
             _build_helicopter()
         _:
             _build_car()
+
+func _build_sport_car() -> void:
+    _build_box_vehicle("SportsCarBody", Vector3(2.0, 0.72, 4.5), Color(0.03, 0.24, 0.78), false)
+    _add_box("SportsCarCabin", Vector3(0, 1.05, 0.05), Vector3(1.55, 0.62, 1.9), Color(0.035, 0.08, 0.13))
+    _add_box("FrontSplitter", Vector3(0, 0.28, -2.28), Vector3(2.05, 0.12, 0.42), Color(0.025, 0.025, 0.03))
+    _add_box("RearSpoiler", Vector3(0, 1.05, 2.0), Vector3(1.8, 0.12, 0.35), Color(0.025, 0.025, 0.03))
+    _add_wheels(1.02, 1.48, 0.39)
+
+func _build_sport_bike() -> void:
+    _build_two_wheeler(false)
+    _add_box("SportBikeFairing", Vector3(0, 1.05, -0.58), Vector3(0.72, 0.58, 0.72), Color(0.82, 0.035, 0.045))
+    _add_box("SportBikeWindshield", Vector3(0, 1.43, -0.82), Vector3(0.48, 0.36, 0.08), Color(0.12, 0.2, 0.28))
+    _add_box("SportBikeTail", Vector3(0, 1.15, 0.58), Vector3(0.55, 0.32, 0.55), Color(0.82, 0.035, 0.045))
 
 func _build_car() -> void:
     _build_box_vehicle("Car", Vector3(2.0, 1.25, 4.0), Color(0.72, 0.06, 0.045), false)
