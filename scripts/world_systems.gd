@@ -69,42 +69,71 @@ func _build_mission_board() -> void:
     heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     heading.add_theme_font_size_override("font_size", 21)
     list.add_child(heading)
-    _add_mission_button(list, "توصيل طلب إلى البنك · 350 جنيه", "توصيل طلب", Vector3(22, 0, -28), 350)
-    _add_mission_button(list, "زيارة المستشفى ومساعدة مواطن · 400 جنيه", "مساعدة مواطن", Vector3(0, 0, 32), 400)
-    _add_mission_button(list, "توصيل راكب إلى المطار · 500 جنيه", "توصيل راكب", Vector3(52, 0, 32), 500)
-    _add_mission_button(list, "تسليم مستندات لمكتب الوظائف · 300 جنيه", "تسليم مستندات", Vector3(-22, 0, -28), 300)
-    _add_mission_button(list, "جولة سياحية إلى معرض السيارات · 250 جنيه", "جولة سياحية", Vector3(0, 0, -28), 250)
-    _add_mission_button(list, "استرجاع مقتنيات وتسليمها للشرطة · 450 جنيه", "استرجاع المقتنيات", Vector3(-42, 0, -28), 450)
+    var jobs_heading := Label.new()
+    jobs_heading.text = "اختار شغلتك الأول:"
+    list.add_child(jobs_heading)
+    _add_job_select_button(list, "سائق تاكسي")
+    _add_job_select_button(list, "مندوب توصيل")
+    _add_job_select_button(list, "شرطي")
+    _add_job_select_button(list, "مسعف")
+    _add_job_select_button(list, "رجل إطفاء")
+    _add_job_select_button(list, "جندي")
+    _add_job_select_button(list, "ميكانيكي")
+    _add_job_select_button(list, "سائق حافلة")
+    _add_job_select_button(list, "متسابق")
+    _add_job_select_button(list, "عضو فريق مافيا خيالي")
 
-    # مهام خدمات ومغامرات إضافية
-    _add_mission_button(list, "توصيل أدوية للصيدلية · 280 جنيه", "توصيل أدوية", Vector3(22, 0, 32), 280)
-    _add_mission_button(list, "نقل حقيبة للمحطة · 320 جنيه", "نقل حقيبة", Vector3(-22, 0, 32), 320)
-    _add_mission_button(list, "مساعدة سائح في وسط البلد · 260 جنيه", "مساعدة سائح", Vector3(42, 0, -28), 260)
-    _add_mission_button(list, "توصيل طرد لمركز الشرطة · 300 جنيه", "توصيل طرد", Vector3(-42, 0, -28), 300)
-    _add_mission_button(list, "إيصال موظف للمطار · 420 جنيه", "إيصال موظف", Vector3(52, 0, 32), 420)
-    _add_mission_button(list, "توصيل معدات للمطافي · 360 جنيه", "معدات المطافي", Vector3(22, 0, 32), 360)
-    _add_mission_button(list, "زيارة مكتب العقارات · 240 جنيه", "مهمة العقارات", Vector3(42, 0, -28), 240)
-    _add_mission_button(list, "تسليم أوراق للمحكمة · 310 جنيه", "أوراق المحكمة", Vector3(-52, 0, 32), 310)
+    _add_job_heading(list, "🚕 مهمات سائق التاكسي")
+    _add_job_mission(list, "سائق تاكسي", "توصيل راكب إلى المطار", Vector3(52, 0, 32), 500)
+    _add_job_mission(list, "سائق تاكسي", "توصيل عائلة إلى المستشفى", Vector3(0, 0, 32), 380)
+    _add_job_mission(list, "سائق تاكسي", "جولة سياحية في المدينة", Vector3(0, 0, -28), 420)
 
-    # تحديات سباق أركيد للوصول إلى خط النهاية
-    _add_mission_button(list, "سباق سيارات رياضية - الجولة 1 · 600 جنيه", "سباق سيارات 1", Vector3(70, 0, -45), 600)
-    _add_mission_button(list, "سباق سيارات رياضية - الجولة 2 · 750 جنيه", "سباق سيارات 2", Vector3(-70, 0, -45), 750)
-    _add_mission_button(list, "سباق سيارات رياضية - الجولة 3 · 900 جنيه", "سباق سيارات 3", Vector3(75, 0, 45), 900)
-    _add_mission_button(list, "سباق شوارع أركيد - الجولة 4 · 1000 جنيه", "سباق سيارات 4", Vector3(-75, 0, 45), 1000)
-    _add_mission_button(list, "سباق موتوسيكلات - الجولة 1 · 500 جنيه", "سباق موتوسيكلات 1", Vector3(0, 0, -75), 500)
-    _add_mission_button(list, "سباق موتوسيكلات - الجولة 2 · 650 جنيه", "سباق موتوسيكلات 2", Vector3(0, 0, 75), 650)
-    _add_mission_button(list, "سباق موتوسيكلات - الجولة 3 · 800 جنيه", "سباق موتوسيكلات 3", Vector3(90, 0, 0), 800)
-    _add_mission_button(list, "سباق موتوسيكلات - الجولة 4 · 950 جنيه", "سباق موتوسيكلات 4", Vector3(-90, 0, 0), 950)
+    _add_job_heading(list, "📦 مهمات مندوب التوصيل")
+    _add_job_mission(list, "مندوب توصيل", "توصيل طلب إلى البنك", Vector3(22, 0, -28), 350)
+    _add_job_mission(list, "مندوب توصيل", "توصيل أدوية للمستشفى", Vector3(0, 0, 32), 400)
+    _add_job_mission(list, "مندوب توصيل", "تسليم مستندات لمكتب الوظائف", Vector3(-22, 0, -28), 300)
 
-    # مهمات مافيا خيالية بطابع أركيد غير مسلح
-    _add_mission_button(list, "تحدي نفوذ الفريق في الحي الأول · 550 جنيه", "نفوذ الحي الأول", Vector3(100, 0, -30), 550)
-    _add_mission_button(list, "تحدي نفوذ الفريق في الحي الثاني · 650 جنيه", "نفوذ الحي الثاني", Vector3(-100, 0, -30), 650)
-    _add_mission_button(list, "استرجاع سيارة الفريق وإعادتها للجراج · 700 جنيه", "استرجاع سيارة الفريق", Vector3(110, 0, 30), 700)
-    _add_mission_button(list, "توصيل شخصية مهمة لمكان آمن · 600 جنيه", "توصيل الشخصية المهمة", Vector3(-110, 0, 30), 600)
-    _add_mission_button(list, "سباق فريق ضد فريق · 800 جنيه", "سباق فريق ضد فريق", Vector3(0, 0, 110), 800)
-    _add_mission_button(list, "استعادة حقيبة الفريق المفقودة · 500 جنيه", "استعادة الحقيبة", Vector3(0, 0, -110), 500)
-    _add_mission_button(list, "تحدي حراسة مقر الفريق · 750 جنيه", "حراسة المقر", Vector3(120, 0, 0), 750)
-    _add_mission_button(list, "تحدي توصيل شحنة قانونية بسرية داخل اللعبة · 450 جنيه", "توصيل الشحنة", Vector3(-120, 0, 0), 450)
+    _add_job_heading(list, "👮 مهمات الشرطة")
+    _add_job_mission(list, "شرطي", "الاستجابة لبلاغ مواطن", Vector3(-42, 0, -28), 450)
+    _add_job_mission(list, "شرطي", "تأمين منطقة عامة", Vector3(22, 0, 32), 500)
+    _add_job_mission(list, "شرطي", "مرافقة مواطن إلى مركز الشرطة", Vector3(-42, 0, -28), 350)
+
+    _add_job_heading(list, "🚑 مهمات الإسعاف")
+    _add_job_mission(list, "مسعف", "نقل حالة إلى المستشفى", Vector3(0, 0, 32), 550)
+    _add_job_mission(list, "مسعف", "توصيل مستلزمات طبية", Vector3(22, 0, 32), 350)
+    _add_job_mission(list, "مسعف", "مساعدة مواطن في الحي", Vector3(42, 0, -28), 400)
+
+    _add_job_heading(list, "🚒 مهمات المطافي")
+    _add_job_mission(list, "رجل إطفاء", "الاستجابة لبلاغ حريق تدريبي", Vector3(22, 0, 32), 550)
+    _add_job_mission(list, "رجل إطفاء", "توصيل معدات للمحطة", Vector3(22, 0, 32), 320)
+    _add_job_mission(list, "رجل إطفاء", "تأمين مبنى بعد تدريب إخلاء", Vector3(42, 0, -28), 420)
+
+    _add_job_heading(list, "🪖 مهمات الجيش")
+    _add_job_mission(list, "جندي", "دورية تدريبية داخل المدينة", Vector3(-22, 0, 32), 500)
+    _add_job_mission(list, "جندي", "توصيل إمدادات للمركز", Vector3(-22, 0, 32), 450)
+    _add_job_mission(list, "جندي", "تحدي لياقة وتدريب ميداني", Vector3(-22, 0, 32), 400)
+
+    _add_job_heading(list, "🔧 مهمات الميكانيكي")
+    _add_job_mission(list, "ميكانيكي", "إصلاح سيارة في المعرض", Vector3(0, 0, -28), 400)
+    _add_job_mission(list, "ميكانيكي", "سحب سيارة متعطلة", Vector3(42, 0, -28), 450)
+    _add_job_mission(list, "ميكانيكي", "توصيل قطع غيار للجراج", Vector3(22, 0, 32), 300)
+
+    _add_job_heading(list, "🚌 مهمات سائق الحافلة")
+    _add_job_mission(list, "سائق حافلة", "رحلة ركاب إلى المطار", Vector3(52, 0, 32), 600)
+    _add_job_mission(list, "سائق حافلة", "خط وسط البلد", Vector3(0, 0, -28), 450)
+    _add_job_mission(list, "سائق حافلة", "نقل مجموعة إلى المستشفى", Vector3(0, 0, 32), 500)
+
+    _add_job_heading(list, "🏁 مهمات المتسابق")
+    _add_job_mission(list, "متسابق", "سباق سيارات رياضية - الجولة 1", Vector3(70, 0, -45), 600)
+    _add_job_mission(list, "متسابق", "سباق سيارات رياضية - الجولة 2", Vector3(-70, 0, -45), 750)
+    _add_job_mission(list, "متسابق", "سباق موتوسيكلات - الجولة 1", Vector3(0, 0, -75), 500)
+    _add_job_mission(list, "متسابق", "سباق موتوسيكلات - الجولة 2", Vector3(0, 0, 75), 650)
+
+    _add_job_heading(list, "🕶️ مهمات فريق المافيا الخيالي")
+    _add_job_mission(list, "عضو فريق مافيا خيالي", "تحدي نفوذ أركيد في الحي", Vector3(100, 0, -30), 550)
+    _add_job_mission(list, "عضو فريق مافيا خيالي", "استرجاع سيارة الفريق", Vector3(110, 0, 30), 700)
+    _add_job_mission(list, "عضو فريق مافيا خيالي", "توصيل شخصية لمكان آمن", Vector3(-110, 0, 30), 600)
+    _add_job_mission(list, "عضو فريق مافيا خيالي", "استعادة حقيبة مفقودة", Vector3(0, 0, -110), 500)
     var close := Button.new()
     close.text = "إغلاق المهمات"
     close.pressed.connect(func(): _mission_panel.visible = false)
@@ -115,6 +144,36 @@ func _build_mission_board() -> void:
     _mission_target.modulate = Color(1.0, 0.85, 0.15)
     _mission_target.visible = false
     get_parent().add_child(_mission_target)
+
+func _add_job_select_button(parent: VBoxContainer, job_name: String) -> void:
+    var button := Button.new()
+    button.text = "اختيار وظيفة: " + job_name
+    button.custom_minimum_size.y = 40
+    button.pressed.connect(func():
+        player_job = job_name
+        _refresh_status()
+        _notify("وظيفتك الحالية: " + job_name + " — تقدر تبدأ مهماتها من اللوحة.")
+        _save_game()
+    )
+    parent.add_child(button)
+
+func _add_job_heading(parent: VBoxContainer, heading_text: String) -> void:
+    var heading := Label.new()
+    heading.text = heading_text
+    heading.add_theme_font_size_override("font_size", 19)
+    parent.add_child(heading)
+
+func _add_job_mission(parent: VBoxContainer, required_job: String, mission_name: String, target: Vector3, reward: int) -> void:
+    var button := Button.new()
+    button.text = mission_name + " · " + str(reward) + " جنيه"
+    button.custom_minimum_size.y = 46
+    button.pressed.connect(func():
+        if player_job != required_job:
+            _notify("المهمة دي خاصة بوظيفة " + required_job + ". اختار الوظيفة الأول.")
+            return
+        _start_mission(mission_name, target, reward)
+    )
+    parent.add_child(button)
 
 func _add_mission_button(parent: VBoxContainer, title: String, mission_name: String, target: Vector3, reward: int) -> void:
     var button := Button.new()
