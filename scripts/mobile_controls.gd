@@ -16,6 +16,8 @@ func _ready() -> void:
     _make_button("رجوع", "vehicle_back", Vector2(-112, -300), true)
     _make_button("يمين", "vehicle_right", Vector2(-25, -300), true)
     _make_button("شمال", "vehicle_left", Vector2(-200, -300), true)
+    _make_button("ارتفاع", "vehicle_up", Vector2(-112, -480), true)
+    _make_button("انخفاض", "vehicle_down", Vector2(-200, -480), true)
     _make_phone_button()
     _make_phone_panel()
 
