@@ -49,7 +49,7 @@ func _process(_delta: float) -> void:
     if not is_instance_valid(player):
         return
     var target: Vector3 = _active_mission.get("position", Vector3.ZERO)
-    if player.global_position.distance_to(target) <= 4.0:
+    if player.global_position.distance_to(target) <= 10.0:
         _complete_mission()
 
 func _build_mission_board() -> void:
