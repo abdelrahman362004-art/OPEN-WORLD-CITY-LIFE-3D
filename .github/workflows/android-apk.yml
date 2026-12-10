@@ -11,14 +11,19 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: barichello/godot-ci:4.3
+    env:
+      ANDROID_HOME: /usr/lib/android-sdk
+      ANDROID_SDK_ROOT: /usr/lib/android-sdk
     steps:
       - name: Checkout project
         uses: actions/checkout@v4
 
       - name: Install Godot Android export templates and configure SDK
         run: |
-          yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager --install "platform-tools" "platforms;android-33" "build-tools;33.0.2"
+          yes | sdkmanager --sdk_root="$ANDROID_HOME" --licenses >/dev/null || true
+          sdkmanager --sdk_root="$ANDROID_HOME" --install "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          test -x "$ANDROID_HOME/build-tools/34.0.0/aapt"
+          test -d "$ANDROID_HOME/platforms/android-34"
           mkdir -p ~/.local/share/godot/export_templates/4.3.stable
           wget -q https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz -O /tmp/godot-templates.tpz
           unzip -oq /tmp/godot-templates.tpz -d /tmp/godot-templates
@@ -33,7 +38,6 @@ jobs:
           export/android/java_sdk_path = "/usr/lib/jvm/java-17-openjdk-amd64"
           export/android/debug_keystore = "$HOME/.android/debug.keystore"
           EOF
-          test -d /usr/lib/android-sdk
           test -d /usr/lib/jvm/java-17-openjdk-amd64
 
       - name: Import project
