@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
 
@@ -8,9 +8,15 @@ size = Vector3(80, 1, 80)
 [sub_resource type="BoxMesh" id="BoxMesh_ground"]
 size = Vector3(80, 1, 80)
 
-[node name="Main" type="Node3D"]
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_player"]
+radius = 0.35
+height = 1.8
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.35
+height = 1.8
+
+[node name="Main" type="Node3D"]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 rotation = Vector3(-0.9, -0.5, 0)
@@ -31,11 +37,11 @@ script = ExtResource("1_player")
 
 [node name="Visual" type="MeshInstance3D" parent="Player"]
 position = Vector3(0, 0.9, 0)
-mesh = CapsuleMesh.new()
+mesh = SubResource("CapsuleMesh_player")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
 position = Vector3(0, 0.9, 0)
-shape = CapsuleShape3D.new()
+shape = SubResource("CapsuleShape3D_player")
 
 [node name="CameraPivot" type="Node3D" parent="Player"]
 position = Vector3(0, 1.5, 0)
