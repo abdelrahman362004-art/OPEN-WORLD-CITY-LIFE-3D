@@ -32,6 +32,7 @@ const LOCATIONS := [
 ]
 
 func _ready() -> void:
+    _load_game()
     _build_city_facilities()
     _build_hud()
     _refresh_status()
@@ -207,6 +208,7 @@ func _run_system(action: String) -> void:
         "military_air":
             _notify("تم فتح قائمة الطيران العسكري. المركبات والمهام العسكرية قيد التطوير.")
     _refresh_status()
+    _save_game()
 
 func _notify(message: String) -> void:
     _status_label.text = message
@@ -214,3 +216,38 @@ func _notify(message: String) -> void:
 func _refresh_status() -> void:
     if is_instance_valid(_status_label):
         _status_label.text = "الرصيد: " + str(cash) + " جنيه | الوظيفة: " + player_job + " | الدور: " + player_role
+
+func _save_game() -> void:
+    var config := ConfigFile.new()
+    config.set_value("player", "cash", cash)
+    config.set_value("player", "coins", coins)
+    config.set_value("player", "wanted_level", wanted_level)
+    config.set_value("player", "player_job", player_job)
+    config.set_value("player", "player_role", player_role)
+    config.set_value("player", "has_id", has_id)
+    config.set_value("player", "has_license", has_license)
+    config.set_value("player", "has_passport", has_passport)
+    config.set_value("player", "in_jail", in_jail)
+    config.set_value("player", "owned_vehicles", owned_vehicles)
+    config.set_value("player", "owned_properties", owned_properties)
+    config.save("user://city_life_save.cfg")
+
+func _load_game() -> void:
+    var config := ConfigFile.new()
+    if config.load("user://city_life_save.cfg") != OK:
+        return
+    cash = int(config.get_value("player", "cash", cash))
+    coins = int(config.get_value("player", "coins", coins))
+    wanted_level = int(config.get_value("player", "wanted_level", wanted_level))
+    player_job = str(config.get_value("player", "player_job", player_job))
+    player_role = str(config.get_value("player", "player_role", player_role))
+    has_id = bool(config.get_value("player", "has_id", has_id))
+    has_license = bool(config.get_value("player", "has_license", has_license))
+    has_passport = bool(config.get_value("player", "has_passport", has_passport))
+    in_jail = bool(config.get_value("player", "in_jail", in_jail))
+    owned_vehicles.assign(config.get_value("player", "owned_vehicles", []))
+    owned_properties.assign(config.get_value("player", "owned_properties", []))
+
+func _notification(what: int) -> void:
+    if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_PREDELETE:
+        _save_game()
