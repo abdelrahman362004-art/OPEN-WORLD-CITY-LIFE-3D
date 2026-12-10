@@ -15,7 +15,7 @@ jobs:
       - name: Checkout project
         uses: actions/checkout@v4
 
-      - name: Prepare Godot export templates
+      - name: Prepare Godot Android export environment
         run: |
           mkdir -p ~/.local/share/godot/export_templates
           if [ -d /root/.local/share/godot/export_templates/4.3.stable ]; then
@@ -25,6 +25,13 @@ jobs:
           if [ -f /root/.config/godot/editor_settings-4.3.tres ]; then
             cp /root/.config/godot/editor_settings-4.3.tres ~/.config/godot/
           fi
+          mkdir -p ~/.android
+          if [ -f /root/.android/debug.keystore ]; then
+            cp /root/.android/debug.keystore ~/.android/
+          else
+            keytool -genkeypair -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000
+          fi
+          chmod 600 ~/.android/debug.keystore
 
       - name: Import project
         run: godot --headless --editor --path . --quit
@@ -33,6 +40,9 @@ jobs:
         run: |
           mkdir -p build/android
           godot --headless --path . --export-debug "Android" build/android/OPEN_WORLD_CITY_LIFE_3D.apk
+
+      - name: Verify APK
+        run: test -s build/android/OPEN_WORLD_CITY_LIFE_3D.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
