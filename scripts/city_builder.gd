@@ -14,6 +14,7 @@ func _ready() -> void:
     _build_roads()
     _build_districts()
     _build_egyptian_flags()
+    _build_billboard()
 
 func _build_roads() -> void:
     _add_box("MainRoad", Vector3(0, -0.42, 0), Vector3(80, 0.12, 12), ROAD_MATERIAL, false)
@@ -121,3 +122,52 @@ func _add_flag_stripe(node_name: String, pos: Vector3, color: Color) -> void:
     stripe.material_override = stripe_material
     stripe.position = pos
     add_child(stripe)
+
+
+func _build_billboard() -> void:
+    # Large plaza billboard placeholder. The supplied photo still needs to be imported
+    # into the Godot project as a texture before it can appear on this surface.
+    var base := MeshInstance3D.new()
+    base.name = "ABDO_BillboardFrame"
+    var frame_mesh := BoxMesh.new()
+    frame_mesh.size = Vector3(12.0, 7.0, 0.55)
+    base.mesh = frame_mesh
+    var frame_mat := StandardMaterial3D.new()
+    frame_mat.albedo_color = Color(0.10, 0.12, 0.15)
+    frame_mat.metallic = 0.55
+    base.material_override = frame_mat
+    base.position = Vector3(0, 9.0, -27.0)
+    add_child(base)
+
+    var screen := MeshInstance3D.new()
+    screen.name = "ABDO_BillboardScreen"
+    var screen_mesh := BoxMesh.new()
+    screen_mesh.size = Vector3(11.5, 6.5, 0.08)
+    screen.mesh = screen_mesh
+    var screen_mat := StandardMaterial3D.new()
+    screen_mat.albedo_color = Color(0.06, 0.08, 0.11)
+    screen_mat.emission_enabled = true
+    screen_mat.emission = Color(0.08, 0.10, 0.14)
+    screen.material_override = screen_mat
+    screen.position = Vector3(0, 9.0, -26.68)
+    add_child(screen)
+
+    var title := Label3D.new()
+    title.name = "ABDO_BillboardTitle"
+    title.text = "ABDO  |  CITY LIFE"
+    title.font_size = 64
+    title.modulate = Color(1.0, 0.82, 0.34)
+    title.position = Vector3(0, 9.0, -26.58)
+    title.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+    add_child(title)
+
+    var support := MeshInstance3D.new()
+    support.name = "ABDO_BillboardSupport"
+    var support_mesh := BoxMesh.new()
+    support_mesh.size = Vector3(0.55, 7.0, 0.6)
+    support.mesh = support_mesh
+    var support_mat := StandardMaterial3D.new()
+    support_mat.albedo_color = Color(0.25, 0.27, 0.30)
+    support.material_override = support_mat
+    support.position = Vector3(0, 2.0, -27.0)
+    add_child(support)
